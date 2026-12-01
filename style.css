@@ -496,3 +496,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .installa-dopo { border: 2px solid var(--bordo); background: var(--superficie); color: var(--testo-2); }
 .installa-ok { border: 0; background: var(--blu); color: var(--su-colore); }
 @media (prefers-reduced-motion: reduce) { .installa { animation: none; } }
+
+/* ---- v9: tema comune Qui (qui-tema.css), colori scelti col Simulatore grafica Qui ---- */
+:root { --accento: #1ebe3c; --qui-blu: #0000ff; --qui-campo: rgba(255,255,255,0.35); }
+@media (prefers-color-scheme: dark) { :root { --qui-campo: rgba(0,0,0,0.35); } }
+/* barra in alto */
+body .topbar { background: linear-gradient(90deg, #000000 0%, #08086d 18%, #1010da 37%, #0f75e1 62%, #0dbbe5 87%, #0dd9e7 100%); }
+/* tasti e campo Cerca nella barra: bianco 35% di giorno, nero 35% di notte, senza bordino */
+.topbar .cerca input { background: var(--qui-campo); color: #fff; border: 0; box-shadow: none; }
+.topbar .cerca input:focus { background: #fff; color: #172033; }
+.topbar .barra-btn, .topbar .cat-btn, .topbar .raggio select, .topbar .carb select { box-shadow: none; }
+/* pulsanti oblunghi in basso: opacità 70% */
+.fab-azioni .pill-azione.rosso { background: rgba(211, 47, 47, 0.7); }
+.fab-azioni .pill-azione.accento { background: color-mix(in srgb, var(--accento) 70%, transparent); }
+.fab-azioni .pill-azione { box-shadow: var(--ombra); }
+/* tasti circolari sulla mappa (posizione, aggiorna) */
+.fab-col .fab:not(.fab-nero) { background: #ffffff; color: #0000ff; }
+/* Elenco: logo orizzontale al posto del titolo */
+.titolo-logo { margin: 0; line-height: 0; }
+.pannello-testa .titolo-logo img { height: 28px; width: auto; }
+.titolo-logo .logo-scuro-sfondo { display: none; }
+@media (prefers-color-scheme: dark) {
+  .titolo-logo .logo-chiaro-sfondo { display: none; }
+  .titolo-logo .logo-scuro-sfondo { display: inline; }
+}
+.pannello-testa:has(.titolo-logo) { flex-wrap: wrap; row-gap: 10px; }
+.pannello-testa .titolo-logo { flex: 1 0 100%; }
+/* barre di Android (ora e tasti) sempre nere */
+html { background: #000; }
+body::before, body::after { content: ""; position: fixed; left: 0; right: 0; z-index: 5000; background: #000; pointer-events: none; }
+body::before { top: 0; height: env(safe-area-inset-top, 0px); }
+body::after { bottom: 0; height: env(safe-area-inset-bottom, 0px); }
